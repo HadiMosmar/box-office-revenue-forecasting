@@ -1,39 +1,66 @@
-# Box office revenue forecasting
+# Box Office Revenue Forecasting
 
-How much can a studio learn about worldwide box office revenue from a film’s budget, genre and release date?
+A machine learning and business analytics project exploring how production budgets, genres and release timing predict worldwide box office revenue.
 
-A four-person team at the American University of Beirut analyzed TMDb data for films released from 2010 to 2024. We cleaned 1,500 film records and retained 1,230 for modeling. Budget was the strongest predictor. Genre and release month added little once we accounted for budget.
+## Project Overview
 
-## How well did the forecasts work?
+Analyzed 1,500 movie records from The Movie Database (TMDb), covering films released between 2010 and 2024. Following data cleaning and preprocessing, 1,230 films were retained for predictive modeling.
 
-Mean absolute error in millions of US dollars, rounded. Lower is better.
+The objective was to translate data-driven insights into actionable investment recommendations for movie studios.
 
-| Evaluation | Constant baseline | Linear regression | Random forest |
-|---|---:|---:|---:|
-| Random 20% test set | $172M | $102M | $103M |
-| Train through 2021, test on 2022–2024 | $189M | $127M | $141M |
+## Technologies
 
-Linear regression reduced error by about 41% on the random test set and 33% on newer releases. We trained on log revenue and converted predictions back to dollars for the error calculation. The baseline uses the training set’s mean log revenue. The notebook reports R² on the log scale.
+Python · Pandas · NumPy · Matplotlib · Scikit-learn · Jupyter Notebook
 
-## What a studio could do
+## Methodology
 
-Use these estimates to screen projects, then review individual costs and market conditions. Films with budgets up to $20M had median gross revenue of 4.6 times budget, compared with 2.5–2.9 times in higher budget groups. Revenue multiples exclude marketing and distribution costs. The sample favors well-known films, and excluding missing financial records may bias the results.
+- Data cleaning, missing value treatment and outlier detection.
+- Exploratory data analysis and feature engineering.
+- Linear Regression and Random Forest Regression.
+- Five-fold cross-validation and time-based validation.
+- Model evaluation using R², MAE and RMSE.
 
-## Run locally
+## Model Performance
 
-Use Python 3.11 or 3.12. Keep both CSV files next to the notebook. From this folder, run the following commands in a virtual environment.
+| Model | Test R² (Log Revenue) | Mean Absolute Error |
+|-------|----------------------|---------------------|
+| Baseline | -0.01 | $172M |
+| Linear Regression | 0.52 | $102M |
+| Random Forest | 0.48 | $103M |
 
-```sh
+Linear Regression reduced prediction error by approximately **41%** compared with the baseline on the random test set.
+
+## Key Business Findings
+
+- Production budget was the strongest predictor of revenue.
+- Films with budgets up to $20M generated a median revenue-to-budget multiple of 4.6x.
+- Genre and release timing provided limited additional predictive value.
+- Linear Regression outperformed Random Forest on both evaluation sets.
+- Seven business recommendations were developed to support investment decisions.
+
+## How to Run
+
+```bash
+git clone https://github.com/HadiMosmar/box-office-revenue-forecasting.git
+cd box-office-revenue-forecasting
 python -m pip install -r requirements.txt
 python -m jupyter lab forecasting.ipynb
 ```
 
-Run all cells in order. The notebook uses a deliberately corrupted course dataset and saved franchise indicators. It creates cleaned_data.csv and engineered_data.csv locally. No API key is needed. Random forest results may vary slightly by library version.
+## Project Background
 
-## Credits
+Developed as part of the Business Data Analytics course at the American University of Beirut (AUB), Fall 2026.
 
-AUB DCSN/INFO 250N, Fall 2026. Team members were Rayya Moghrabi, Reem Abou Hamze, Celine Rashidi and Hadi Mosmar. Hadi’s individual contribution included data cleaning in Python. Modeling and recommendations are team results.
+**My contribution:** Data cleaning, preprocessing and dataset preparation using Python, Pandas and NumPy.
 
-This private study copy was adapted with AI assistance from the group submission. It omits live API collection, the course AI log and saved outputs. Keep the original submission for the full record. Confirm team, course and data redistribution permissions before publishing.
+**Project team:** Hadi Mosmar, Rayya Moghrabi, Reem Abou Hamze and Celine Rashidi.
+
+## Data Source
+
+[The Movie Database (TMDb)](https://www.themoviedb.org/)
 
 This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/hadi-mosmar/) | [GitHub](https://github.com/HadiMosmar)
